@@ -114,6 +114,19 @@
     .next__actions .is-secondary:hover { background: rgba(255,255,255,0.16); transform: translateY(-2px); }
     .next svg { display: block; }
 
+    /* tabs */
+    .tabs { display: flex; gap: 8px; margin-top: 32px; border-bottom: 1px solid var(--line); }
+    .tabs a { padding: 12px 18px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+    .tabs a[aria-current] { color: var(--c); border-bottom-color: var(--c); }
+
+    /* talk tiles: square, brand brown, white text (white on #8B7234 is 4.6:1) */
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .tile { aspect-ratio: 1; display: flex; flex-direction: column; text-decoration: none; background: var(--c); border-radius: 16px; padding: 16px; transition: background .2s, transform .2s; }
+    .tile:hover { background: #6E5410; transform: translateY(-2px); }
+    .tile::after { content: "\2192"; margin-top: auto; padding-top: 8px; align-self: flex-end; color: #fff; font-size: 22px; line-height: 1; }
+    .tile strong { display: block; font-family: "Playfair Display", serif; font-size: 19px; color: #fff; line-height: 1.2; margin-bottom: 6px; }
+    .tile span { display: block; font-size: 13.5px; color: #fff; line-height: 1.45; }
+
     /* generic block */
     .block { margin-top: 56px; }
     .block__head { margin-bottom: 20px; }
@@ -270,6 +283,13 @@
     </div>
   </section>
 
+  <nav class="tabs" aria-label="TAP Talks">
+    <a href="#upcoming" data-for="upcoming">Upcoming</a>
+    <a href="#info" data-for="info">Info pages</a>
+  </nav>
+
+  <div data-tab="upcoming">
+
   <!-- ============ NEXT SESSION ============ -->
   <!-- TODO: update episode title, date, and time before each session. Zoom link is permanent. -->
   <section class="next" aria-labelledby="next-heading">
@@ -277,13 +297,17 @@
       <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#tap-i-clock"/></svg>
       Up next
     </div>
-    <h2 id="next-heading">Season 2, Episode 6</h2>
-    <div class="next__when">Date to be announced &middot; 7:00 PM EST &middot; Virtual</div>
+    <h2 id="next-heading">Babies Are Priceless. The Bills Aren't.</h2>
+    <div class="next__when">Wednesday, January 20, 2027 &middot; 7:00 PM EST &middot; Virtual &middot; with Lamar Blake</div>
     <p>Registration is not required. Use the Zoom link below when the session goes live. Come with questions.</p>
     <div class="next__actions">
       <a class="is-primary" href="https://us06web.zoom.us/j/83132299916" target="_blank" rel="noopener noreferrer">
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#tap-i-sparkle"/></svg>
         Join the session
+      </a>
+      <a class="is-secondary" href="talks/2027-01-baby-costs.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#tap-i-lightbulb"/></svg>
+        Open the info page
       </a>
       <a class="is-secondary" href="https://www.youtube.com/@TheAffluenceProject" target="_blank" rel="noopener noreferrer">
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#tap-i-star"/></svg>
@@ -367,14 +391,15 @@
       </article>
 
       <article class="ep ep--next">
-        <div class="ep__num"><span>Ep</span><span>06</span></div>
+        <div class="ep__num"><span>Jan</span><span>20</span></div>
         <div class="ep__body">
           <div class="ep__head">
-            <h3>Topic to be announced</h3>
+            <h3>Babies Are Priceless. The Bills Aren't.</h3>
             <span class="ep__status is-upnext">Up next</span>
           </div>
-          <div class="ep__meta"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#tap-i-clock"/></svg>Date coming soon</div>
-          <p>Follow along on Instagram or join the Slack and you will know the topic and date before anyone else does.</p>
+          <div class="ep__meta"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#tap-i-clock"/></svg>January 20, 2027 &middot; with Lamar Blake</div>
+          <p>What a first baby really costs: choosing insurance, reading the hospital bill, paid leave and the costs after the baby comes home. <a href="talks/2027-01-baby-costs.html" style="color:var(--c);font-weight:600">Open the info page</a></p>
+          <div class="ep__anchor"><strong>The Wealth Anchor:</strong> Plan for the worst-case bill, not the average one.</div>
         </div>
       </article>
 
@@ -420,6 +445,20 @@
     </div>
   </section>
 
+  </div><!-- /upcoming -->
+
+  <!-- ============ INFO PAGES ============ -->
+  <!-- One tile per talk, newest first. Each page lives in talks/ and follows the TAP Talk Info Page Template doc. -->
+  <section class="block" data-tab="info" aria-labelledby="info-heading" style="margin-top:32px">
+    <div class="block__head">
+      <h2 id="info-heading">Talk Info Pages</h2>
+      <p>The terms, figures, checklists and programs from each TAP Talk, with notes for every wealth stage. Open one to dig in.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="talks/2027-01-baby-costs.html"><strong>Babies Are Priceless. The Bills Aren't.</strong><span>Jan 20, 2027 &middot; Lamar Blake</span></a>
+    </div>
+  </section>
+
   <!-- ============ CONNECT ============ -->
   <section class="connect" aria-labelledby="connect-heading">
     <h2 id="connect-heading">Never Miss An Episode</h2>
@@ -450,6 +489,15 @@
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
+  {
+    const show = () => {
+      const tab = location.hash === "#info" ? "info" : "upcoming";
+      for (const el of document.querySelectorAll("[data-tab]")) el.hidden = el.dataset.tab !== tab;
+      for (const a of document.querySelectorAll(".tabs a")) a.toggleAttribute("aria-current", a.dataset.for === tab);
+    };
+    addEventListener("hashchange", show);
+    show();
+  }
 </script>
 
 </body>

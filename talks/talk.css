@@ -1,0 +1,76 @@
+/* Shared layout for every TAP Talk info page in talks/. Brand: TAP Guides (DM Sans, Playfair Display, gold #8B7234). */
+:root { --c: #8B7234; --c-light: #F7F3EA; --c-accent: #D4BA6A; --ink: #1A1A1A; --muted: #666; --line: #E8E4DE; --paper: #FDFCFA; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+body { background: var(--paper); font: 16px/1.65 "DM Sans", sans-serif; color: #444; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+a:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+h1, h2 { font-family: "Playfair Display", serif; color: var(--ink); line-height: 1.15; }
+h2 { font-size: clamp(26px, 4vw, 34px); margin-bottom: 10px; }
+h3 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 22px 0 8px; }
+ul { padding-left: 20px; } li { margin-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(253,252,250,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 12px 24px; padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+.site-header__inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.back-link { font-size: 14px; font-weight: 600; color: var(--c); text-decoration: none; }
+.brand { font-family: "Playfair Display", serif; font-size: 16px; font-weight: 700; color: var(--ink); }
+.brand span { font-family: "DM Sans", sans-serif; font-weight: 400; font-size: 12px; color: #888; margin-left: 6px; }
+main { max-width: 900px; margin: 0 auto; padding: 24px 24px 64px; }
+.crumbs { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+.crumbs li { margin: 0; } .crumbs li:not(:last-child)::after { content: "/"; color: #bbb; margin-left: 6px; }
+.crumbs a { color: var(--c); font-weight: 600; text-decoration: none; } .crumbs [aria-current] { color: var(--ink); font-weight: 600; }
+
+.hero { padding: 4px 0 26px; }
+.kicker { font-size: 14px; font-weight: 700; color: var(--c); margin-bottom: 10px; }
+.hero h1 { font-size: clamp(34px, 6vw, 52px); max-width: 640px; margin-bottom: 12px; }
+.meta { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+.lede { font-size: 16px; color: var(--muted); max-width: 560px; }
+.rec { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; color: #8a8578; background: #F1EFEA; border-radius: 100px; padding: 6px 14px; }
+.lead { font-size: 18px; color: var(--ink); font-weight: 600; max-width: 640px; margin-bottom: 6px; }
+.sub { color: var(--muted); max-width: 640px; margin-bottom: 4px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 22px; }
+/* square, in the brand brown so the tiles stand out from the cream page; white text keeps 4.6:1 contrast; grows taller only if a long title needs it */
+.tile { aspect-ratio: 1; display: flex; flex-direction: column; text-decoration: none; background: var(--c); border-radius: 16px; padding: 16px; transition: background .2s, transform .2s; }
+.tile:hover { background: #6E5410; transform: translateY(-2px); }
+.tile::after { content: "\2192"; margin-top: auto; padding-top: 8px; align-self: flex-end; color: #fff; font-size: 22px; line-height: 1; }
+.tile strong { display: block; font-family: "Playfair Display", serif; font-size: 19px; color: #fff; line-height: 1.2; margin-bottom: 6px; }
+.tile span { display: block; font-size: 13.5px; color: #fff; line-height: 1.45; }
+.view > .eyebrow { font-size: 14px; font-weight: 700; color: var(--c); margin-bottom: 6px; }
+
+.takeaways { list-style: none; padding: 0; display: grid; gap: 10px; margin: 18px 0; }
+.takeaways li { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0; color: var(--ink); }
+.takeaways b { display: block; font-size: 13px; color: var(--c); }
+.note { font-size: 14px; color: var(--muted); background: #FAF8F4; border-radius: 10px; padding: 12px 14px; }
+
+.terms dt { font-weight: 700; color: var(--ink); margin-top: 16px; }
+.terms dd { color: #555; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+.card { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.card h3 { margin: 0 0 4px; font-size: 16px; }
+.card .fig { font-family: "Playfair Display", serif; font-size: 24px; font-weight: 700; color: var(--c); line-height: 1.2; margin-bottom: 6px; }
+.card p { font-size: 14px; color: var(--muted); }
+.card dt { font-size: 13px; font-weight: 700; color: var(--c); margin-top: 10px; }
+.card dd { font-size: 14px; color: #555; }
+.bill { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; background: var(--c-light); border: 1.5px solid var(--c-accent); border-radius: 14px; padding: 16px 18px; margin: 18px 0 6px; }
+.bill b { font-family: "Playfair Display", serif; font-size: 26px; color: var(--ink); }
+.bill s { color: #8a8578; } .bill small { display: block; font-size: 13px; color: var(--muted); }
+
+.stages { margin-top: 30px; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 18px 18px 8px; }
+.stages h3 { margin: 0 0 2px; font-family: "Playfair Display", serif; font-size: 20px; }
+.stages > p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.st { display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.st b { color: var(--sc); font-size: 15px; } .st small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+.st p { font-size: 15px; color: #444; }
+@media (max-width: 520px) { .st { grid-template-columns: 1fr; } .st b small { display: inline; margin-left: 6px; } }
+.pager { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.pager a { display: inline-flex; align-items: center; min-height: 46px; padding: 10px 22px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--c); border: 1.5px solid var(--c-accent); }
+.pager a.go { background: var(--c); color: #fff; border-color: var(--c); }
+
+.site-footer { text-align: center; padding: 40px 24px max(32px, env(safe-area-inset-bottom, 0px)); background: var(--ink); }
+.site-footer > a { color: var(--c-accent); font-weight: 600; font-size: 14px; text-decoration: none; display: inline-block; margin-bottom: 14px; }
+.footer-brand { font-family: "Playfair Display", serif; font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.footer-tag { font-size: 14px; color: #999; }
+.footer-legal { margin: 14px auto 0; max-width: 560px; font-size: 13px; color: #888; line-height: 1.55; }
+@media (max-width: 600px) { main { padding: 20px 16px 56px; } }
+@media print { .view[hidden] { display: block !important; } .site-header, .crumbs, .tiles, .pager, .rec { display: none !important; } }
