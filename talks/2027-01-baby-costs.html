@@ -12,6 +12,29 @@
   <link rel="stylesheet" href="talk.css" />
 </head>
 <body>
+<!-- tile icons from the TAP Guides set (icons.svg), inlined -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tap-i-message" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></g></symbol>
+  <symbol id="tap-i-bar-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></g></symbol>
+  <symbol id="tap-i-scroll-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5"/><path d="M15 8h-8"/><path d="M19 18V6a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2Z"/><path d="M7 8v12"/></g></symbol>
+  <symbol id="tap-i-landmark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M4 6h16"/><path d="M6 4v4"/><path d="M18 4v4"/><path d="M2 10h20"/></g></symbol>
+  <symbol id="tap-i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g></symbol>
+  <symbol id="tap-i-clipboard-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></g></symbol>
+  <symbol id="tap-i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2"/><path d="M3 10h18"/><path d="M7 15h1"/><path d="M7 11h1"/></g></symbol>
+  <symbol id="tap-i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M10 16H8"/></g></symbol>
+  <symbol id="tap-i-credit-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></g></symbol>
+  <symbol id="tap-i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></g></symbol>
+  <symbol id="tap-i-clipboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></g></symbol>
+  <symbol id="tap-i-building" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></g></symbol>
+  <symbol id="tap-i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></g></symbol>
+  <symbol id="tap-i-map-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="tap-i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></g></symbol>
+  <symbol id="tap-i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></g></symbol>
+  <symbol id="tap-i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+  <symbol id="tap-i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></g></symbol>
+  <symbol id="tap-i-piggy-bank" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h0"/></g></symbol>
+  <symbol id="tap-i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
+</svg>
 
 <header class="site-header">
   <div class="site-header__inner">
@@ -34,13 +57,13 @@
       <span class="rec">Recording posts here after the talk</span>
     </div>
     <div class="tiles">
-      <a class="tile" href="#about"><strong>About This Talk</strong><span>What tonight covers and the three takeaways</span></a>
-      <a class="tile" href="#slides"><strong>The Slides</strong><span>All 8 slides from tonight, plus a PDF to keep</span></a>
-      <a class="tile" href="#terms"><strong>Key Terms</strong><span>12 words you'll hear tonight, and where to find your own numbers</span></a>
-      <a class="tile" href="#anchor"><strong>Wealth Anchor</strong><span>Plan for the worst-case bill, not the average one</span></a>
-      <a class="tile" href="#next"><strong>Next Step</strong><span>Find your out-of-pocket maximum and start a baby fund toward it</span></a>
-      <a class="tile" href="#programs"><strong>Programs and Resources</strong><span>Paid leave in NJ and NY, free help and ways to save</span></a>
-      <a class="tile" href="#sources"><strong>Sources</strong><span>Where every figure on this page comes from</span></a>
+      <a class="tile" href="#about"><svg class="ic" aria-hidden="true"><use href="#tap-i-message" /></svg><strong>About This Talk</strong><span>What tonight covers and the three takeaways</span></a>
+      <a class="tile" href="#slides"><svg class="ic" aria-hidden="true"><use href="#tap-i-bar-chart" /></svg><strong>The Slides</strong><span>All 8 slides from tonight, plus a PDF to keep</span></a>
+      <a class="tile" href="#terms"><svg class="ic" aria-hidden="true"><use href="#tap-i-scroll-text" /></svg><strong>Key Terms</strong><span>12 words you'll hear tonight, and where to find your own numbers</span></a>
+      <a class="tile" href="#anchor"><svg class="ic" aria-hidden="true"><use href="#tap-i-landmark" /></svg><strong>Wealth Anchor</strong><span>Plan for the worst-case bill, not the average one</span></a>
+      <a class="tile" href="#next"><svg class="ic" aria-hidden="true"><use href="#tap-i-target" /></svg><strong>Next Step</strong><span>Find your out-of-pocket maximum and start a baby fund toward it</span></a>
+      <a class="tile" href="#programs"><svg class="ic" aria-hidden="true"><use href="#tap-i-heart" /></svg><strong>Programs and Resources</strong><span>Paid leave in NJ and NY, free help and ways to save</span></a>
+      <a class="tile" href="#sources"><svg class="ic" aria-hidden="true"><use href="#tap-i-clipboard-check" /></svg><strong>Sources</strong><span>Where every figure on this page comes from</span></a>
     </div>
   </section>
 
@@ -82,10 +105,10 @@
     <h2 tabindex="-1">Key Terms</h2>
     <p class="sub">The words that come up tonight, grouped by what they're about.</p>
     <div class="tiles">
-      <a class="tile" href="#terms-pay"><strong>What You Pay</strong><span>Premium, deductible, copay, coinsurance, out-of-pocket maximum</span></a>
-      <a class="tile" href="#terms-bills"><strong>Networks and Bills</strong><span>In-network, allowed amount, EOB, SBC</span></a>
-      <a class="tile" href="#terms-accounts"><strong>Accounts and Deadlines</strong><span>Qualifying life event, HSA and FSA, spousal surcharge</span></a>
-      <a class="tile" href="#terms-find"><strong>How to Find Yours</strong><span>Where to look up your own plan's numbers, and what to ask</span></a>
+      <a class="tile" href="#terms-pay"><svg class="ic" aria-hidden="true"><use href="#tap-i-wallet" /></svg><strong>What You Pay</strong><span>Premium, deductible, copay, coinsurance, out-of-pocket maximum</span></a>
+      <a class="tile" href="#terms-bills"><svg class="ic" aria-hidden="true"><use href="#tap-i-receipt" /></svg><strong>Networks and Bills</strong><span>In-network, allowed amount, EOB, SBC</span></a>
+      <a class="tile" href="#terms-accounts"><svg class="ic" aria-hidden="true"><use href="#tap-i-credit-card" /></svg><strong>Accounts and Deadlines</strong><span>Qualifying life event, HSA and FSA, spousal surcharge</span></a>
+      <a class="tile" href="#terms-find"><svg class="ic" aria-hidden="true"><use href="#tap-i-search" /></svg><strong>How to Find Yours</strong><span>Where to look up your own plan's numbers, and what to ask</span></a>
     </div>
   </section>
 
@@ -140,11 +163,11 @@
     <p class="lead">Plan for the worst-case bill, not the average one.</p>
     <p class="sub">Here is where families lose money at each step, and the figures behind it.</p>
     <div class="tiles">
-      <a class="tile" href="#anchor-before"><strong>Before the Birth</strong><span>Where money leaks while you're choosing a plan and saving</span></a>
-      <a class="tile" href="#anchor-at"><strong>At the Birth</strong><span>Where money leaks at the hospital and when the bills arrive</span></a>
-      <a class="tile" href="#anchor-after"><strong>After the Birth</strong><span>Where money leaks once the baby is home</span></a>
-      <a class="tile" href="#anchor-where"><strong>Where You Give Birth</strong><span>Hospital, birth center, home birth and doula: typical costs</span></a>
-      <a class="tile" href="#anchor-cover"><strong>What You'd Pay, by Coverage</strong><span>Employer plan, Marketplace plan or no insurance</span></a>
+      <a class="tile" href="#anchor-before"><svg class="ic" aria-hidden="true"><use href="#tap-i-clipboard" /></svg><strong>Before the Birth</strong><span>Where money leaks while you're choosing a plan and saving</span></a>
+      <a class="tile" href="#anchor-at"><svg class="ic" aria-hidden="true"><use href="#tap-i-building" /></svg><strong>At the Birth</strong><span>Where money leaks at the hospital and when the bills arrive</span></a>
+      <a class="tile" href="#anchor-after"><svg class="ic" aria-hidden="true"><use href="#tap-i-home" /></svg><strong>After the Birth</strong><span>Where money leaks once the baby is home</span></a>
+      <a class="tile" href="#anchor-where"><svg class="ic" aria-hidden="true"><use href="#tap-i-map-pin" /></svg><strong>Where You Give Birth</strong><span>Hospital, birth center, home birth and doula: typical costs</span></a>
+      <a class="tile" href="#anchor-cover"><svg class="ic" aria-hidden="true"><use href="#tap-i-shield" /></svg><strong>What You'd Pay, by Coverage</strong><span>Employer plan, Marketplace plan or no insurance</span></a>
     </div>
   </section>
 
@@ -222,10 +245,10 @@
     <p class="lead">Find your plan's out-of-pocket maximum and start a baby fund toward it.</p>
     <p class="sub">A checklist for each step, plus the questions to bring to your employer.</p>
     <div class="tiles">
-      <a class="tile" href="#next-before"><strong>Before the Birth</strong><span>Plan summary, baby fund, leave and the hospital bag</span></a>
-      <a class="tile" href="#next-at"><strong>At the Birth</strong><span>Network checks, matching bills and the car seat</span></a>
-      <a class="tile" href="#next-after"><strong>After the Birth</strong><span>Add the baby, file for leave, budget the basics</span></a>
-      <a class="tile" href="#next-ask"><strong>Questions to Ask Your Employer</strong><span>Before, during and after leave</span></a>
+      <a class="tile" href="#next-before"><svg class="ic" aria-hidden="true"><use href="#tap-i-clipboard" /></svg><strong>Before the Birth</strong><span>Plan summary, baby fund, leave and the hospital bag</span></a>
+      <a class="tile" href="#next-at"><svg class="ic" aria-hidden="true"><use href="#tap-i-building" /></svg><strong>At the Birth</strong><span>Network checks, matching bills and the car seat</span></a>
+      <a class="tile" href="#next-after"><svg class="ic" aria-hidden="true"><use href="#tap-i-home" /></svg><strong>After the Birth</strong><span>Add the baby, file for leave, budget the basics</span></a>
+      <a class="tile" href="#next-ask"><svg class="ic" aria-hidden="true"><use href="#tap-i-briefcase" /></svg><strong>Questions to Ask Your Employer</strong><span>Before, during and after leave</span></a>
     </div>
   </section>
 
@@ -294,9 +317,9 @@
     <h2 tabindex="-1">Programs and Resources</h2>
     <p class="sub">Free help, public programs, employer benefits and ways to save. Check your own plan, provider and employer before you decide.</p>
     <div class="tiles">
-      <a class="tile" href="#programs-leave"><strong>Paid Leave</strong><span>New Jersey, New York and FMLA</span></a>
-      <a class="tile" href="#programs-help"><strong>Programs and Free Help</strong><span>Breast pumps, WIC, NJ FamilyCare, diaper banks, health centers</span></a>
-      <a class="tile" href="#programs-save"><strong>Ways to Save</strong><span>Buy, sell or trade, registry perks, Trump Account, tax credit, employer extras</span></a>
+      <a class="tile" href="#programs-leave"><svg class="ic" aria-hidden="true"><use href="#tap-i-clock" /></svg><strong>Paid Leave</strong><span>New Jersey, New York and FMLA</span></a>
+      <a class="tile" href="#programs-help"><svg class="ic" aria-hidden="true"><use href="#tap-i-users" /></svg><strong>Programs and Free Help</strong><span>Breast pumps, WIC, NJ FamilyCare, diaper banks, health centers</span></a>
+      <a class="tile" href="#programs-save"><svg class="ic" aria-hidden="true"><use href="#tap-i-piggy-bank" /></svg><strong>Ways to Save</strong><span>Buy, sell or trade, registry perks, Trump Account, tax credit, employer extras</span></a>
     </div>
   </section>
 

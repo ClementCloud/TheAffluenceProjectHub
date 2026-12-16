@@ -28,13 +28,18 @@ main { max-width: 900px; margin: 0 auto; padding: 24px 24px 64px; }
 .rec { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; color: #8a8578; background: #F1EFEA; border-radius: 100px; padding: 6px 14px; }
 .lead { font-size: 18px; color: var(--ink); font-weight: 600; max-width: 640px; margin-bottom: 6px; }
 .sub { color: var(--muted); max-width: 640px; margin-bottom: 4px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 22px; }
-/* square, in the brand brown so the tiles stand out from the cream page; white text keeps 4.6:1 contrast; grows taller only if a long title needs it */
-.tile { aspect-ratio: 1; display: flex; flex-direction: column; text-decoration: none; background: var(--c); border-radius: 16px; padding: 16px; transition: background .2s, transform .2s; }
-.tile:hover { background: #6E5410; transform: translateY(-2px); }
-.tile::after { content: "\2192"; margin-top: auto; padding-top: 8px; align-self: flex-end; color: #fff; font-size: 22px; line-height: 1; }
-.tile strong { display: block; font-family: "Playfair Display", serif; font-size: 19px; color: #fff; line-height: 1.2; margin-bottom: 6px; }
-.tile span { display: block; font-size: 13.5px; color: #fff; line-height: 1.45; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 22px; }
+/* square tiles, each with an icon; colors go by position (same six as theaffluenceproject.org) so neighbors always differ.
+   White text on the dark four and ink on the gold and cream keep at least 4.6:1 contrast. */
+.tile { --tf: #fff; position: relative; aspect-ratio: 1; display: flex; flex-direction: column; text-decoration: none; background: var(--tb); color: var(--tf); border-radius: 16px; padding: 16px; box-shadow: inset 0 0 0 1.5px rgba(26,26,26,.08); transition: filter .2s, transform .2s; }
+.tile:nth-child(6n+1) { --tb: #1A1A1A; } .tile:nth-child(6n+2) { --tb: #5A7C65; } .tile:nth-child(6n+3) { --tb: #8B7234; }
+.tile:nth-child(6n+4) { --tb: #8A3216; } .tile:nth-child(6n+5) { --tb: #D4AF37; --tf: #1A1A1A; } .tile:nth-child(6n) { --tb: #F3E7C6; --tf: #1A1A1A; }
+.tile:hover { filter: brightness(.93); transform: translateY(-2px); }
+.tile .ic { width: 24px; height: 24px; padding: 9px; box-sizing: content-box; border-radius: 12px; background: color-mix(in srgb, var(--tf) 14%, transparent); }
+.tile::after { content: "\2192"; position: absolute; top: 16px; right: 16px; font-size: 22px; line-height: 1; }
+.tile strong { display: block; font-family: "Playfair Display", serif; font-size: 19px; line-height: 1.2; margin: auto 0 6px; padding-top: 12px; }
+.tile span { display: block; font-size: 13.5px; line-height: 1.45; }
+@media (max-width: 600px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile { aspect-ratio: auto; min-height: 170px; } }
 .view > .eyebrow { font-size: 14px; font-weight: 700; color: var(--c); margin-bottom: 6px; }
 
 .takeaways { list-style: none; padding: 0; display: grid; gap: 10px; margin: 18px 0; }
