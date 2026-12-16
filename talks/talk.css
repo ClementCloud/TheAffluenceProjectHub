@@ -56,6 +56,10 @@ main { max-width: 900px; margin: 0 auto; padding: 24px 24px 64px; }
 .bill b { font-family: "Playfair Display", serif; font-size: 26px; color: var(--ink); }
 .bill s { color: #8a8578; } .bill small { display: block; font-size: 13px; color: var(--muted); }
 
+.pdf a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 10px 20px; border-radius: 100px; background: var(--c); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+.slides { display: grid; gap: 14px; margin-top: 18px; }
+.slides img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+
 .stages { margin-top: 30px; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 18px 18px 8px; }
 .stages h3 { margin: 0 0 2px; font-family: "Playfair Display", serif; font-size: 20px; }
 .stages > p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
